@@ -1,0 +1,58 @@
+Metadata-Version: 2.4
+Name: semantic-document-explorer
+Version: 0.1.0
+Summary: Aplicacao para explorar documentos com embeddings e busca semantica.
+Requires-Python: >=3.12
+Description-Content-Type: text/markdown
+
+# Semantic Document Explorer
+
+Projeto inicial em Python para explorar documentos com:
+
+- leitura de PDF e TXT
+- embeddings
+- busca semantica
+- classificacao
+- deteccao de anomalias
+
+## Estrutura inicial
+
+- `src/semantic_docs/`: codigo principal
+- `data/raw/`: documentos originais
+- `data/processed/`: arquivos gerados no processamento
+- `scripts/`: exemplos de execucao
+- `tests/`: testes
+
+## Configuracao do ambiente
+
+1. Criar ambiente virtual:
+
+```bash
+python3 -m venv .venv
+```
+
+2. Ativar o ambiente:
+
+```bash
+source .venv/bin/activate
+```
+
+3. Instalar dependencias:
+
+```bash
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-embeddings.txt
+pip install -e .
+```
+
+Observacao:
+`sentence-transformers` usa `torch`. Neste projeto, a instalacao de `torch` foi separada para forcar a versao de CPU e evitar downloads desnecessarios de CUDA.
+
+## Exemplo de leitura de PDF
+
+Coloque um arquivo PDF em `data/raw/` e execute:
+
+```bash
+.venv/bin/python scripts/read_pdf_example.py data/raw/seu_arquivo.pdf
+```

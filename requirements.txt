@@ -1,0 +1,7 @@
+numpy
+pandas
+pypdf
+scikit-learn
+pytest
+fastapi
+uvicorn

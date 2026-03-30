@@ -1,93 +1,205 @@
-# capstone_cd_erick
+# Semantic Document Explorer
 
+Projeto em Python para ingestao e exploracao de documentos com:
 
+- leitura de PDF e TXT
+- embeddings
+- busca semantica
+- classificacao
+- deteccao de anomalias
+- API minima para ingestao e busca
 
-## Getting started
+## Descricao geral
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Este projeto implementa a base de um sistema inteligente para navegar em um corpus de documentos
+usando embeddings, busca semantica e mecanismos de controle de qualidade. Ate a semana 4, o
+repositorio cobre a ingestao inicial de documentos, o processamento de texto, a geracao de
+embeddings, a busca semantica, a classificacao, a deteccao de anomalias e uma API minima.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Declaracao de dominio
 
-## Add your files
+O dominio atual escolhido para o projeto e:
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+- `documentacao tecnica e materiais introdutorios de Ciencia de Dados, Machine Learning e Inteligencia Artificial`
 
+Esse dominio foi escolhido porque:
+
+- possui documentos abertos com facilidade
+- e coerente com o escopo academico do capstone
+- permite validar embeddings, busca semantica e controle de qualidade em um corpus textual tecnico
+
+## Estrutura inicial
+
+- `src/semantic_docs/`: codigo principal
+- `data/raw/`: documentos originais
+- `data/processed/`: arquivos gerados no processamento
+- `scripts/`: exemplos de execucao
+- `tests/`: testes
+
+## Componentes do sistema
+
+- `loaders`: leitura de arquivos PDF e TXT
+- `processing`: limpeza e divisao de texto em partes menores
+- `embeddings`: geracao de vetores com Sentence Transformers
+- `retrieval`: busca semantica com similaridade de cosseno
+- `ml`: classificacao e deteccao de anomalias
+- `demo`: exemplos praticos de uso
+- `api`: endpoints HTTP com FastAPI
+- `services`: pipeline reutilizavel em memoria
+
+Fluxo principal:
+
+```text
+documentos -> carregamento -> processamento -> embeddings -> analise -> resultados
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/jala-university1/cohort-3/PT.CO.CSDS-352.GA.T1.26.M2/SB/capstone/time8/capstone_cd_erick.git
-git branch -M main
-git push -uf origin main
+
+## Configuracao do ambiente
+
+1. Criar ambiente virtual:
+
+```bash
+python3 -m venv .venv
 ```
 
-## Integrate with your tools
+2. Ativar o ambiente:
 
-* [Set up project integrations](https://gitlab.com/jala-university1/cohort-3/PT.CO.CSDS-352.GA.T1.26.M2/SB/capstone/time8/capstone_cd_erick/-/settings/integrations)
+```bash
+source .venv/bin/activate
+```
 
-## Collaborate with your team
+3. Instalar dependencias:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```bash
+.venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements-embeddings.txt
+.venv/bin/pip install -e .
+```
 
-## Test and Deploy
+Observacao:
+`sentence-transformers` usa `torch`. Neste projeto, a instalacao de `torch` foi separada para forcar a versao de CPU e evitar downloads desnecessarios de CUDA.
 
-Use the built-in continuous integration in GitLab.
+## Exemplo de leitura de PDF
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+Coloque um arquivo PDF em `data/raw/` e execute:
 
-***
+```bash
+.venv/bin/python scripts/read_pdf_example.py data/raw/seu_arquivo.pdf
+```
 
-# Editing this README
+## Exemplo de leitura e divisao em partes menores
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Coloque arquivos PDF e TXT em `data/raw/` e execute:
 
-## Suggestions for a good README
+```bash
+.venv/bin/python scripts/read_and_chunk_example.py data/raw
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Exemplo de geracao de embeddings
 
-## Name
-Choose a self-explaining name for your project.
+Coloque arquivos PDF e TXT em `data/raw/` e execute:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+.venv/bin/python scripts/generate_embeddings_example.py data/raw
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Observacao:
+na primeira execucao, o modelo `all-MiniLM-L6-v2` sera baixado automaticamente.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Exemplo de busca semantica
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Coloque arquivos PDF e TXT em `data/raw/` e execute:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+```bash
+.venv/bin/python scripts/semantic_search_example.py data/raw "consulta de exemplo"
+```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+O script:
+- carrega os documentos
+- divide os textos em partes menores
+- gera embeddings
+- compara a consulta com os chunks usando similaridade de cosseno
+- retorna os resultados mais relevantes
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Exemplo de classificacao
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Execute:
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+```bash
+.venv/bin/python scripts/classification_example.py
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+O script:
+- cria um pequeno conjunto de textos com labels manuais
+- gera embeddings para esses textos
+- treina um modelo simples com `scikit-learn`
+- avalia o modelo com acuracia, precisao, recall e F1-score
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Observacao:
+em um projeto real, esses labels viriam de documentos ou chunks anotados por voce.
 
-## License
-For open source projects, say how it is licensed.
+## Exemplo de deteccao de anomalias
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Execute:
+
+```bash
+.venv/bin/python scripts/anomaly_detection_example.py
+```
+
+O script:
+- cria um pequeno conjunto de textos
+- gera embeddings para cada texto
+- aplica `Isolation Forest`
+- marca os textos mais fora do padrao como `anomalia`
+
+Observacao:
+o parametro `contamination` controla a proporcao esperada de anomalias no conjunto.
+
+## Demonstracao intermediaria
+
+Execute:
+
+```bash
+.venv/bin/python scripts/intermediate_demo.py
+```
+
+O script mostra no mesmo fluxo:
+- busca semantica
+- classificacao
+- deteccao de anomalias
+
+Ele usa um pequeno conjunto de documentos de exemplo e imprime os resultados de cada etapa.
+
+## API
+
+Execute:
+
+```bash
+source .venv/bin/activate
+uvicorn semantic_docs.api.app:app --reload
+```
+
+Endpoints principais:
+
+- `GET /health`
+- `GET /status`
+- `POST /index`
+- `POST /search`
+- `POST /anomalies`
+- `GET /demo/intermediate`
+
+Documentacao interativa:
+
+- `http://127.0.0.1:8000/docs`
+
+## Arquitetura detalhada
+
+Veja [docs/system_architecture.md](docs/system_architecture.md).
+
+## Documentacao do projeto ate a semana 4
+
+Veja [docs/project_documentation_week_1_to_4.md](docs/project_documentation_week_1_to_4.md).
+
+## Relatorio de progresso ate a semana 4
+
+Veja [docs/progress_report_week_1_to_4.md](docs/progress_report_week_1_to_4.md).
