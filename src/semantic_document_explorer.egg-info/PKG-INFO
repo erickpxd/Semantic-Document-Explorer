@@ -7,52 +7,161 @@ Description-Content-Type: text/markdown
 
 # Semantic Document Explorer
 
-Projeto inicial em Python para explorar documentos com:
+Aplicacao em Python para cumprir o capstone de navegacao semantica em corpus documental com:
 
-- leitura de PDF e TXT
-- embeddings
+- ingestao de PDF e TXT
+- embeddings locais com Sentence Transformers
 - busca semantica
-- classificacao
+- banco vetorial local persistente em disco
+- clusterizacao e projecao 2D para exploracao
+- classificacao de qualidade adaptada ao dominio
 - deteccao de anomalias
+- API HTTP e dashboard web
 
-## Estrutura inicial
+## Alinhamento com o PDF
 
-- `src/semantic_docs/`: codigo principal
-- `data/raw/`: documentos originais
-- `data/processed/`: arquivos gerados no processamento
-- `scripts/`: exemplos de execucao
-- `tests/`: testes
+O PDF do capstone pede quatro blocos principais:
 
-## Configuracao do ambiente
+1. `Pipeline de ingestao`: CLI + API, suporte a PDF/TXT e embeddings locais.
+2. `Base de conhecimento`: armazenamento vetorial e metadados persistidos.
+3. `Interface de exploracao`: busca semantica e visualizacao de clusters.
+4. `Controle de qualidade`: classificacao de qualidade, deteccao de anomalias e autodescoberta.
 
-1. Criar ambiente virtual:
+O repositorio agora cobre os quatro blocos no mesmo pipeline.
+
+## Dominio escolhido
+
+O dominio adotado continua sendo:
+
+- `documentacao tecnica e materiais introdutorios de Ciencia de Dados, Machine Learning e Inteligencia Artificial`
+
+Use apenas documentos de acesso aberto em `data/raw/`.
+
+## Arquitetura resumida
+
+```text
+documentos abertos
+    -> loaders PDF/TXT
+    -> normalizacao e chunking
+    -> embeddings locais
+    -> indice vetorial persistido em data/processed/vector_store
+    -> busca semantica
+    -> clusterizacao + projecao 2D + rotulos automaticos de clusters
+    -> classificacao de qualidade do dominio
+    -> deteccao de anomalias
+    -> API / dashboard / scripts CLI
+```
+
+## Arquitetura MVC simplificada
+
+O projeto agora esta separado em uma estrutura mais limpa na camada web:
+
+- `Model`: `src/semantic_docs/models`, `analysis`, `ml`, `storage`, `retrieval`, `processing`
+- `Service`: `src/semantic_docs/services/document_pipeline.py`
+- `Controller`: `src/semantic_docs/api/controllers`
+- `View`: `src/semantic_docs/api/static` + `src/semantic_docs/api/views.py`
+- `Schemas HTTP`: `src/semantic_docs/api/schemas.py`
+- `Composicao da app`: `src/semantic_docs/api/app.py`
+
+Isso reduz o acoplamento do arquivo principal da API e evita concentrar rota, validacao,
+upload, leitura de HTML e orquestracao em um ponto unico.
+
+## Estrutura principal
+
+- `src/semantic_docs/loaders`: leitura de PDF e TXT
+- `src/semantic_docs/processing`: limpeza e chunking
+- `src/semantic_docs/embeddings`: embeddings locais
+- `src/semantic_docs/retrieval`: busca semantica
+- `src/semantic_docs/storage`: persistencia vetorial local
+- `src/semantic_docs/analysis`: clusterizacao e qualidade
+- `src/semantic_docs/services`: pipeline integrado
+- `src/semantic_docs/api/controllers`: controladores HTTP
+- `src/semantic_docs/api/static`: paginas e assets do dashboard
+- `src/semantic_docs/api`: composicao FastAPI, schemas e views
+- `scripts`: fluxos CLI
+- `docs`: documentacao tecnica e mapeamento do capstone
+
+## Configuracao
 
 ```bash
 python3 -m venv .venv
-```
-
-2. Ativar o ambiente:
-
-```bash
 source .venv/bin/activate
-```
-
-3. Instalar dependencias:
-
-```bash
 .venv/bin/pip install torch --index-url https://download.pytorch.org/whl/cpu
 .venv/bin/pip install -r requirements.txt
 .venv/bin/pip install -r requirements-embeddings.txt
-pip install -e .
+.venv/bin/pip install -e .
 ```
 
-Observacao:
-`sentence-transformers` usa `torch`. Neste projeto, a instalacao de `torch` foi separada para forcar a versao de CPU e evitar downloads desnecessarios de CUDA.
+## Uso por linha de comando
 
-## Exemplo de leitura de PDF
-
-Coloque um arquivo PDF em `data/raw/` e execute:
+### Fluxo final completo
 
 ```bash
-.venv/bin/python scripts/read_pdf_example.py data/raw/seu_arquivo.pdf
+.venv/bin/python scripts/final_analysis_example.py data/raw "machine learning embeddings"
 ```
+
+Saidas geradas:
+
+- indice vetorial persistido em `data/processed/vector_store/`
+- relatorio final em `data/processed/final_analysis_report.json`
+
+### Script mantido
+
+- `scripts/final_analysis_example.py`: fluxo CLI final alinhado ao capstone
+
+## Uso por API
+
+Execute:
+
+```bash
+source .venv/bin/activate
+uvicorn semantic_docs.api.app:app --reload
+```
+
+Endpoints principais:
+
+- `GET /health`
+- `GET /status`
+- `POST /index`
+- `POST /index-file`
+- `POST /search`
+- `POST /anomalies`
+- `POST /clusters`
+- `POST /quality`
+- `POST /analysis/overview`
+- `GET /dashboard`
+- `GET /dashboard/overview`
+- `GET /dashboard/indexing`
+- `GET /dashboard/search`
+- `GET /dashboard/analysis`
+
+Swagger:
+
+- `http://127.0.0.1:8000/docs`
+
+Dashboard:
+
+- `http://127.0.0.1:8000/dashboard`
+
+## O que a analise final entrega
+
+- `Busca semantica`: ranking por similaridade de cosseno entre consulta e chunks.
+- `Banco vetorial local`: embeddings e metadados persistidos para reuso.
+- `Clusterizacao`: escolha automatica de numero de clusters com `KMeans` e `silhouette score` quando houver dados suficientes.
+- `Autodescoberta`: nomeacao automatica de clusters por termos TF-IDF e selecao de exemplos representativos.
+- `Visualizacao`: mapa 2D em PCA consumido pelo dashboard.
+- `Qualidade`: classificador de qualidade do dominio com rotulos fracos + embeddings.
+- `Anomalias`: `Isolation Forest` para localizar itens fora do padrao.
+
+## Documentacao
+
+- `docs/CSDS-352-capstone-2190ff44.pt.pdf`: especificacao oficial do capstone
+- `README.md`: resumo tecnico atualizado da implementacao
+
+## Validacao local
+
+Validacoes executadas nesta base:
+
+- `.venv/bin/pytest -q`
+- `.venv/bin/python -m compileall src scripts tests`
+- smoke test do pipeline completo com `DocumentPipelineService`

@@ -11,3 +11,11 @@ requires-python = ">=3.12"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+semantic_docs = [
+  "api/static/*.html",
+  "api/static/css/*.css",
+  "api/static/js/*.js",
+  "api/static/js/pages/*.js",
+]

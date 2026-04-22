@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Dashboard | Search</title>
+    <link rel="stylesheet" href="/dashboard-assets/css/dashboard.css" />
+    <script type="module" src="/dashboard-assets/js/pages/search.js"></script>
+  </head>
+  <body>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-row">
+          <div class="spinner"></div>
+          <div>
+            <h3 id="loading-title">Running search</h3>
+            <p id="loading-text">The query is being compared against the indexed passages.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <section class="surface brand">
+          <span class="eyebrow">Capstone Jala</span>
+          <h1>Semantic Atlas</h1>
+          <p>Clean page-based architecture for ingestion, search, and corpus analysis.</p>
+        </section>
+
+        <nav class="surface nav-card">
+          <div class="nav-list">
+            <a class="nav-link" data-nav="overview" href="/dashboard/overview">
+              <strong>Overview</strong>
+              <span>System state and primary shortcuts.</span>
+            </a>
+            <a class="nav-link" data-nav="indexing" href="/dashboard/indexing">
+              <strong>Indexing</strong>
+              <span>Upload and processed file summary.</span>
+            </a>
+            <a class="nav-link" data-nav="search" href="/dashboard/search">
+              <strong>Search</strong>
+              <span>Semantic query and ranked passages.</span>
+            </a>
+            <a class="nav-link" data-nav="analysis" href="/dashboard/analysis">
+              <strong>Analysis</strong>
+              <span>Clusters, quality, anomalies, and charts.</span>
+            </a>
+          </div>
+        </nav>
+
+        <section class="surface sidebar-card">
+          <h3>Quick Status</h3>
+          <div class="status-metric-grid">
+            <div class="status-metric">
+              <span>Status</span>
+              <strong id="shell-state">Loading</strong>
+            </div>
+            <div class="status-metric">
+              <span>Documents</span>
+              <strong id="shell-docs">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Chunks</span>
+              <strong id="shell-chunks">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Model</span>
+              <strong id="shell-model">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Current Sources</h3>
+          <ul class="source-list" id="shell-sources"></ul>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Saved Analyses</h3>
+          <div class="chip-row" id="shell-analyses"></div>
+          <p class="muted" style="margin-top: 14px;">Vector index: <span id="shell-vector-store"></span></p>
+        </section>
+      </aside>
+
+      <main class="page">
+        <section class="surface hero">
+          <span class="eyebrow">Semantic Search</span>
+          <h2>Query the corpus and inspect the closest passages.</h2>
+          <p>
+            This page is dedicated only to retrieval. Use it to validate whether the
+            meaning of the query is being captured correctly by the corpus embeddings.
+          </p>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Run query</h3>
+              <p>Type the question or topic of interest and view the most relevant passages.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="search-query">Semantic query</label>
+              <input id="search-query" type="text" value="machine learning embeddings" />
+            </div>
+            <div class="field">
+              <label for="search-min-score">Minimum similarity</label>
+              <input id="search-min-score" type="number" min="0" max="1" step="0.05" value="0.60" />
+            </div>
+            <div class="button-row">
+              <button class="button secondary" id="search-button">Search corpus</button>
+            </div>
+          </div>
+          <div class="banner banner-default" id="page-message">
+            If the corpus is not indexed yet, go to the indexing page first. The results below respect the selected minimum similarity.
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Retrieved passages</h3>
+              <p>Results ranked by semantic similarity between the query and the indexed chunks.</p>
+            </div>
+          </div>
+          <div class="results-list" id="search-results"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

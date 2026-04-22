@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Dashboard | Analysis</title>
+    <link rel="stylesheet" href="/dashboard-assets/css/dashboard.css" />
+    <script type="module" src="/dashboard-assets/js/pages/analysis.js"></script>
+  </head>
+  <body>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-row">
+          <div class="spinner"></div>
+          <div>
+            <h3 id="loading-title">Building analysis</h3>
+            <p id="loading-text">Clusters, quality, anomalies, and charts are being consolidated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <section class="surface brand">
+          <span class="eyebrow">Capstone Jala</span>
+          <h1>Semantic Atlas</h1>
+          <p>Clean page-based architecture for ingestion, search, and corpus analysis.</p>
+        </section>
+
+        <nav class="surface nav-card">
+          <div class="nav-list">
+            <a class="nav-link" data-nav="overview" href="/dashboard/overview">
+              <strong>Overview</strong>
+              <span>System state and primary shortcuts.</span>
+            </a>
+            <a class="nav-link" data-nav="indexing" href="/dashboard/indexing">
+              <strong>Indexing</strong>
+              <span>Upload and processed file summary.</span>
+            </a>
+            <a class="nav-link" data-nav="search" href="/dashboard/search">
+              <strong>Search</strong>
+              <span>Semantic query and ranked passages.</span>
+            </a>
+            <a class="nav-link" data-nav="analysis" href="/dashboard/analysis">
+              <strong>Analysis</strong>
+              <span>Clusters, quality, anomalies, and charts.</span>
+            </a>
+          </div>
+        </nav>
+
+        <section class="surface sidebar-card">
+          <h3>Quick Status</h3>
+          <div class="status-metric-grid">
+            <div class="status-metric">
+              <span>Status</span>
+              <strong id="shell-state">Loading</strong>
+            </div>
+            <div class="status-metric">
+              <span>Documents</span>
+              <strong id="shell-docs">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Chunks</span>
+              <strong id="shell-chunks">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Model</span>
+              <strong id="shell-model">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Current Sources</h3>
+          <ul class="source-list" id="shell-sources"></ul>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Saved Analyses</h3>
+          <div class="chip-row" id="shell-analyses"></div>
+          <p class="muted" style="margin-top: 14px;">Vector index: <span id="shell-vector-store"></span></p>
+        </section>
+      </aside>
+
+      <main class="page">
+        <section class="surface hero">
+          <span class="eyebrow">Full Analysis</span>
+          <h2>Clusters, quality, anomalies, and metrics in one focused page.</h2>
+          <p>
+            All analytical exploration is centralized here. If a saved analysis already exists,
+            it is loaded automatically. The query below changes only the overview search block;
+            topics, quality, and anomalies remain based on the indexed corpus.
+          </p>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Update overview search</h3>
+              <p>Choose the query used only in the search block on this page.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="analysis-query">Search block query</label>
+              <input id="analysis-query" type="text" value="machine learning embeddings" />
+            </div>
+            <div class="field">
+              <label for="analysis-min-score">Minimum similarity</label>
+              <input id="analysis-min-score" type="number" min="0" max="1" step="0.05" value="0.60" />
+            </div>
+            <div class="button-row">
+              <button class="button" id="analysis-button">Update overview</button>
+            </div>
+          </div>
+          <div class="banner banner-default" id="page-message">
+            The saved overview loads automatically. This query changes the retrieved passages, not the corpus itself.
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Analytical summary</h3>
+              <p>Indicators for the corpus and the query currently applied to the search block.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-4" id="analysis-summary-cards"></div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Cluster map</h3>
+              <p>2D projection of corpus items, with a compact legend and selected-point inspection.</p>
+            </div>
+          </div>
+          <div class="visual-grid">
+            <div class="plot-frame">
+              <svg id="cluster-plot" viewBox="0 0 760 360" preserveAspectRatio="none"></svg>
+              <div class="empty-overlay" id="cluster-empty">Run the analysis to view the map.</div>
+            </div>
+            <div class="section-grid">
+              <div class="detail-panel">
+                <h3>Selected point</h3>
+                <p id="cluster-detail">Click a point on the map to inspect the corresponding passage.</p>
+              </div>
+              <div class="legend-panel">
+                <h3>Topic legend</h3>
+                <div id="cluster-legend"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Classifier performance</h3>
+              <p>Metrics and charts for logistic regression when the dataset is sufficient for evaluation.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-4" id="quality-metrics"></div>
+          <div class="section-grid grid-2">
+            <div class="surface section" style="padding: 16px;">
+              <h4>Metrics chart</h4>
+              <div class="chart-frame" style="margin-top: 14px;">
+                <svg id="metric-chart" viewBox="0 0 560 280" preserveAspectRatio="none"></svg>
+                <div class="empty-overlay" id="metric-empty">Metrics appear here when evaluation is available.</div>
+              </div>
+            </div>
+            <div class="surface section" style="padding: 16px;">
+              <h4>Confusion matrix</h4>
+              <p class="muted" id="matrix-labels" style="margin-top: 10px;"></p>
+              <div id="confusion-matrix"></div>
+              <div class="banner banner-default" id="quality-message" style="margin-top: 14px;">
+                Evaluation is not available yet.
+              </div>
+            </div>
+          </div>
+          <div class="surface section" style="padding: 16px; margin-top: 16px;">
+            <h4>Predicted class distribution</h4>
+            <div class="chart-frame" style="margin-top: 14px;">
+              <svg id="distribution-chart" viewBox="0 0 760 260" preserveAspectRatio="none"></svg>
+              <div class="empty-overlay" id="distribution-empty">The predicted distribution will appear here.</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-grid grid-2">
+          <section class="surface section">
+            <div class="section-head">
+              <div>
+                <h3>Identified topics</h3>
+                <p>Summary of clusters and their central terms.</p>
+              </div>
+            </div>
+            <div class="results-list" id="cluster-list"></div>
+          </section>
+
+          <section class="surface section">
+            <div class="section-head">
+              <div>
+                <h3>Quality control</h3>
+                <p>Items predicted by the classifier and the reasons behind the evaluation.</p>
+              </div>
+            </div>
+            <div class="results-list" id="quality-list"></div>
+          </section>
+        </section>
+
+        <section class="section-grid grid-2">
+          <section class="surface section">
+            <div class="section-head">
+              <div>
+                <h3>Detected anomalies</h3>
+                <p>Items furthest from the pattern according to Isolation Forest.</p>
+              </div>
+            </div>
+            <div class="results-list" id="anomaly-list"></div>
+          </section>
+
+          <section class="surface section">
+            <div class="section-head">
+              <div>
+                <h3>Search used in the overview</h3>
+                <p>Passages retrieved with the query applied to the search block on this page.</p>
+              </div>
+            </div>
+            <div class="results-list" id="overview-search-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
