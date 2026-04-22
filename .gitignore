@@ -7,3 +7,6 @@ data/processed/*
 !data/processed/.gitkeep
 
 docs/
+!docs/
+docs/*
+!docs/final_delivery_metrics.md

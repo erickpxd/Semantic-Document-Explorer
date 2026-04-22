@@ -123,6 +123,10 @@ A aplicação ficará disponível em:
 - Dashboard: `http://localhost:8000/dashboard`
 - Health check: `http://localhost:8000/health`
 
+Documento de apoio para o relatorio final:
+
+- `docs/final_delivery_metrics.md`
+
 ### 3. Usando Docker Compose
 
 ```bash
