@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Dashboard | Indexing</title>
+    <link rel="stylesheet" href="/dashboard-assets/css/dashboard.css" />
+    <script type="module" src="/dashboard-assets/js/pages/indexing.js"></script>
+  </head>
+  <body>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-row">
+          <div class="spinner"></div>
+          <div>
+            <h3 id="loading-title">Indexing file</h3>
+            <p id="loading-text">The system is extracting text, generating embeddings, and persisting the index.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <section class="surface brand">
+          <span class="eyebrow">Capstone Jala</span>
+          <h1>Semantic Atlas</h1>
+          <p>Clean page-based architecture for ingestion, search, and corpus analysis.</p>
+        </section>
+
+        <nav class="surface nav-card">
+          <div class="nav-list">
+            <a class="nav-link" data-nav="overview" href="/dashboard/overview">
+              <strong>Overview</strong>
+              <span>System state and primary shortcuts.</span>
+            </a>
+            <a class="nav-link" data-nav="indexing" href="/dashboard/indexing">
+              <strong>Indexing</strong>
+              <span>Upload and processed file summary.</span>
+            </a>
+            <a class="nav-link" data-nav="search" href="/dashboard/search">
+              <strong>Search</strong>
+              <span>Semantic query and ranked passages.</span>
+            </a>
+            <a class="nav-link" data-nav="analysis" href="/dashboard/analysis">
+              <strong>Analysis</strong>
+              <span>Clusters, quality, anomalies, and charts.</span>
+            </a>
+          </div>
+        </nav>
+
+        <section class="surface sidebar-card">
+          <h3>Quick Status</h3>
+          <div class="status-metric-grid">
+            <div class="status-metric">
+              <span>Status</span>
+              <strong id="shell-state">Loading</strong>
+            </div>
+            <div class="status-metric">
+              <span>Documents</span>
+              <strong id="shell-docs">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Chunks</span>
+              <strong id="shell-chunks">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Model</span>
+              <strong id="shell-model">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Current Sources</h3>
+          <ul class="source-list" id="shell-sources"></ul>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Saved Analyses</h3>
+          <div class="chip-row" id="shell-analyses"></div>
+          <p class="muted" style="margin-top: 14px;">Vector index: <span id="shell-vector-store"></span></p>
+        </section>
+      </aside>
+
+      <main class="page">
+        <section class="surface hero">
+          <span class="eyebrow">Indexing</span>
+          <h2>File upload and vector index generation.</h2>
+          <p>
+            Upload processes one file at a time. When you click index, the API extracts text
+            from the PDF or TXT, splits it into chunks, generates embeddings, and saves everything to disk.
+          </p>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Upload file</h3>
+              <p>Select a valid file and run indexing. The result appears right below.</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="document-file">PDF or TXT file</label>
+              <input id="document-file" type="file" accept=".pdf,.txt" />
+            </div>
+            <p class="helper" id="selected-file">No file selected.</p>
+            <div class="button-row">
+              <button class="button" id="index-button">Index file</button>
+            </div>
+          </div>
+
+          <div class="banner banner-default" id="page-message">
+            Select a file to start indexing.
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Latest indexing summary</h3>
+              <p>The fields below reflect the most recent response from the indexing API.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-4" id="index-summary-cards"></div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>What happens during indexing</h3>
+              <p>Short summary of the processing flow executed by the backend.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-3">
+            <article class="feature-card">
+              <h4>Text extraction</h4>
+              <p>The document is read by the loader that matches the uploaded format.</p>
+            </article>
+            <article class="feature-card">
+              <h4>Context-aware chunking</h4>
+              <p>The text is normalized and split into smaller overlapping passages.</p>
+            </article>
+            <article class="feature-card">
+              <h4>Vector persistence</h4>
+              <p>Embeddings, metadata, and index artifacts are written to disk for reuse.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

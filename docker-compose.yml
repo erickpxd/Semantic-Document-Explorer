@@ -1,0 +1,18 @@
+services:
+  semantic-docs:
+    build: .
+    container_name: semantic-document-explorer
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - huggingface_cache:/app/.cache/huggingface
+      - sentence_transformers_cache:/app/.cache/sentence_transformers
+    environment:
+      HF_HOME: /app/.cache/huggingface
+      SENTENCE_TRANSFORMERS_HOME: /app/.cache/sentence_transformers
+    restart: unless-stopped
+
+volumes:
+  huggingface_cache:
+  sentence_transformers_cache:

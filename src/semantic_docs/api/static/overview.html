@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semantic Dashboard | Overview</title>
+    <link rel="stylesheet" href="/dashboard-assets/css/dashboard.css" />
+    <script type="module" src="/dashboard-assets/js/pages/overview.js"></script>
+  </head>
+  <body>
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-card">
+        <div class="loading-row">
+          <div class="spinner"></div>
+          <div>
+            <h3 id="loading-title">Loading overview</h3>
+            <p id="loading-text">Please wait while the current system state is loaded.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <section class="surface brand">
+          <span class="eyebrow">Capstone Jala</span>
+          <h1>Semantic Atlas</h1>
+          <p>Clean page-based architecture for ingestion, search, and corpus analysis.</p>
+        </section>
+
+        <nav class="surface nav-card">
+          <div class="nav-list">
+            <a class="nav-link" data-nav="overview" href="/dashboard/overview">
+              <strong>Overview</strong>
+              <span>System state and primary shortcuts.</span>
+            </a>
+            <a class="nav-link" data-nav="indexing" href="/dashboard/indexing">
+              <strong>Indexing</strong>
+              <span>Upload and processed file summary.</span>
+            </a>
+            <a class="nav-link" data-nav="search" href="/dashboard/search">
+              <strong>Search</strong>
+              <span>Semantic query and ranked passages.</span>
+            </a>
+            <a class="nav-link" data-nav="analysis" href="/dashboard/analysis">
+              <strong>Analysis</strong>
+              <span>Clusters, quality, anomalies, and charts.</span>
+            </a>
+          </div>
+        </nav>
+
+        <section class="surface sidebar-card">
+          <h3>Quick Status</h3>
+          <div class="status-metric-grid">
+            <div class="status-metric">
+              <span>Status</span>
+              <strong id="shell-state">Loading</strong>
+            </div>
+            <div class="status-metric">
+              <span>Documents</span>
+              <strong id="shell-docs">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Chunks</span>
+              <strong id="shell-chunks">0</strong>
+            </div>
+            <div class="status-metric">
+              <span>Model</span>
+              <strong id="shell-model">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Current Sources</h3>
+          <ul class="source-list" id="shell-sources"></ul>
+        </section>
+
+        <section class="surface sidebar-card">
+          <h3>Saved Analyses</h3>
+          <div class="chip-row" id="shell-analyses"></div>
+          <p class="muted" style="margin-top: 14px;">Vector index: <span id="shell-vector-store"></span></p>
+        </section>
+      </aside>
+
+      <main class="page">
+        <section class="surface hero">
+          <span class="eyebrow">Overview</span>
+          <h2>System summary and recommended next step.</h2>
+          <p>
+            This page concentrates the current backend state, vector index availability,
+            and shortcuts to the operational pages. If nothing has been indexed yet, start
+            with the indexing page.
+          </p>
+          <div class="hero-actions">
+            <a class="hero-action" href="/dashboard/indexing">Open indexing</a>
+            <a class="hero-action" href="/dashboard/search">Open search</a>
+            <a class="hero-action" href="/dashboard/analysis">Open analysis</a>
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Consolidated status</h3>
+              <p>Summary information about the currently loaded corpus and the latest saved overview.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-4" id="overview-status-cards"></div>
+          <div class="banner banner-default" id="page-message">
+            Loading the current system state.
+          </div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Latest recorded analysis</h3>
+              <p>If a full analysis has already been executed, its summary appears here.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-4" id="overview-analysis-cards"></div>
+        </section>
+
+        <section class="surface section">
+          <div class="section-head">
+            <div>
+              <h3>Recommended flow</h3>
+              <p>Suggested sequence to operate the system without getting lost.</p>
+            </div>
+          </div>
+          <div class="section-grid grid-3">
+            <article class="feature-card">
+              <h4>1. Index a file</h4>
+              <p>Upload a PDF or TXT file, generate embeddings, and persist the vector index.</p>
+            </article>
+            <article class="feature-card">
+              <h4>2. Validate search</h4>
+              <p>Run a query to verify whether the retrieved passages make sense.</p>
+            </article>
+            <article class="feature-card">
+              <h4>3. Run the analysis</h4>
+              <p>Generate clusters, quality results, and anomalies to inspect the corpus in more depth.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

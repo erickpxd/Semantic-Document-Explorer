@@ -1,2 +1,1 @@
-"""API do projeto."""
-
+"""Camada HTTP organizada em composicao, controladores, schemas e views."""

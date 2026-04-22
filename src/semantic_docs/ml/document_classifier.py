@@ -5,6 +5,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
+    confusion_matrix,
     precision_recall_fscore_support,
 )
 
@@ -54,6 +55,7 @@ class DocumentClassifier:
             zero_division=0,
         )
         report = classification_report(labels, predictions, zero_division=0)
+        matrix = confusion_matrix(labels, predictions, labels=self.model.classes_)
 
         return {
             "accuracy": float(accuracy),
@@ -61,9 +63,10 @@ class DocumentClassifier:
             "recall": float(recall),
             "f1_score": float(f1),
             "classification_report": report,
+            "class_labels": [str(label) for label in self.model.classes_],
+            "confusion_matrix": matrix.tolist(),
         }
 
     def _ensure_trained(self) -> None:
         if not self.is_trained:
             raise ValueError("O classificador ainda nao foi treinado.")
-
