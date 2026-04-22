@@ -355,17 +355,3 @@ Isso normalmente indica que o índice ainda não foi criado. Rode primeiro o end
 ### Os resultados antigos continuam aparecendo
 
 O índice persistido fica em `data/processed/vector_store/`. Se quiser recomeçar do zero, remova essa pasta antes de reindexar.
-
----
-
-## Resumo técnico para apresentação
-
-Você pode descrever o projeto assim:
-
-> O Semantic Document Explorer é uma aplicação de exploração semântica de documentos que realiza ingestão de PDFs e TXTs, gera embeddings locais com Sentence Transformers, persiste um índice vetorial em disco e fornece busca semântica, clusterização, análise de qualidade e detecção de anomalias por meio de uma API FastAPI e de um dashboard web.
-
----
-
-## Autor e contexto
-
-Projeto estruturado para o capstone de navegação semântica e exploração documental com foco em processamento local, persistência vetorial e análise automatizada.
